@@ -1,59 +1,59 @@
 
 import React from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 interface HeaderProps {
     scrolled: boolean;
-    setView: (view: 'home' | 'privacy') => void;
-    isHome: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ scrolled, setView, isHome }) => {
+const Header: React.FC<HeaderProps> = ({ scrolled }) => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const isHome = location.pathname === '/';
+
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
         if (!isHome) {
             e.preventDefault();
-            setView('home');
-            // Give a tiny timeout for state change before scrolling
-            setTimeout(() => {
-                const el = document.getElementById(id);
-                el?.scrollIntoView({ behavior: 'smooth' });
-            }, 100);
+            navigate('/', { state: { scrollTo: id } });
+            // The scroll logic will be handled by a separate effect or in the HomePage if needed, 
+            // but for simple cases, navigate to root and then scroll.
+            // However, since we are using hash links, they might work automatically if we are on home.
         }
     };
 
     return (
-        <header 
-            className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-                scrolled 
-                    ? 'bg-bg-primary/90 backdrop-blur-md border-b border-border-color py-3' 
+        <header
+            className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
+                    ? 'bg-bg-primary/90 backdrop-blur-md border-b border-border-color py-3'
                     : 'bg-transparent py-5'
-            }`}
+                }`}
         >
             <div className="max-w-[1200px] mx-auto px-6 lg:px-10 flex items-center justify-between">
-                <div 
-                    onClick={() => setView('home')}
-                    className="flex items-center gap-2 cursor-pointer group"
+                <Link
+                    to="/"
+                    className="flex items-center gap-2 cursor-pointer group decoration-transparent"
                 >
                     <span className="material-symbols-outlined text-primary text-3xl transition-transform group-hover:rotate-12">timelapse</span>
-                    <h2 className="text-xl font-black leading-tight tracking-[-0.015em]">FocusLoop</h2>
-                </div>
-                
+                    <h2 className="text-xl font-black leading-tight tracking-[-0.015em] text-text-primary">FocusLoop</h2>
+                </Link>
+
                 <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-text-secondary">
-                    <a 
-                        href="#features" 
+                    <a
+                        href="#features"
                         onClick={(e) => handleNavClick(e, 'features')}
                         className="hover:text-primary transition-colors"
                     >
                         Features
                     </a>
-                    <a 
-                        href="#workflow" 
+                    <a
+                        href="#workflow"
                         onClick={(e) => handleNavClick(e, 'workflow')}
                         className="hover:text-primary transition-colors"
                     >
                         Workflow
                     </a>
-                    <a 
-                        href="#benefits" 
+                    <a
+                        href="#benefits"
                         onClick={(e) => handleNavClick(e, 'benefits')}
                         className="hover:text-primary transition-colors"
                     >

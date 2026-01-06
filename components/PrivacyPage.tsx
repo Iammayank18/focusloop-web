@@ -1,21 +1,18 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
-interface PrivacyPageProps {
-    setView: (view: 'home' | 'privacy') => void;
-}
-
-const PrivacyPage: React.FC<PrivacyPageProps> = ({ setView }) => {
+const PrivacyPage: React.FC = () => {
     return (
         <div className="bg-white min-h-screen">
             <div className="max-w-[800px] mx-auto px-6 py-20 lg:py-32">
-                <button
-                    onClick={() => setView('home')}
-                    className="flex items-center gap-2 text-primary font-bold text-sm mb-12 hover:translate-x-[-4px] transition-transform cursor-pointer"
+                <Link
+                    to="/"
+                    className="flex items-center gap-2 text-primary font-bold text-sm mb-12 hover:translate-x-[-4px] transition-transform cursor-pointer decoration-transparent"
                 >
                     <span className="material-symbols-outlined">arrow_back</span>
                     Back to Home
-                </button>
+                </Link>
 
                 <h1 className="text-4xl md:text-5xl font-black text-text-primary mb-8 tracking-tight">Privacy Policy</h1>
                 <p className="text-text-secondary mb-12 text-lg">Last Updated: October 2023</p>

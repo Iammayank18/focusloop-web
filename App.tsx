@@ -1,18 +1,24 @@
 
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Workflow from './components/Workflow';
-import Features from './components/Features';
-import Benefits from './components/Benefits';
-import PrivacySection from './components/PrivacySection';
-import CTASection from './components/CTASection';
 import Footer from './components/Footer';
+import HomePage from './components/HomePage';
 import PrivacyPage from './components/PrivacyPage';
+
+// Scroll to top on navigation component
+const ScrollToTop = () => {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    return null;
+};
 
 const App: React.FC = () => {
     const [scrolled, setScrolled] = useState(false);
-    const [view, setView] = useState<'home' | 'privacy'>('home');
 
     useEffect(() => {
         const handleScroll = () => {
@@ -22,30 +28,20 @@ const App: React.FC = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Scroll to top when switching views
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [view]);
-
     return (
-        <div className="min-h-screen flex flex-col">
-            <Header scrolled={scrolled} setView={setView} isHome={view === 'home'} />
-            <main className="flex-grow">
-                {view === 'home' ? (
-                    <>
-                        <Hero />
-                        <Workflow />
-                        <Features />
-                        <Benefits />
-                        <PrivacySection />
-                        <CTASection />
-                    </>
-                ) : (
-                    <PrivacyPage setView={setView} />
-                )}
-            </main>
-            <Footer setView={setView} />
-        </div>
+        <Router>
+            <ScrollToTop />
+            <div className="min-h-screen flex flex-col">
+                <Header scrolled={scrolled} />
+                <main className="flex-grow">
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/privacy" element={<PrivacyPage />} />
+                    </Routes>
+                </main>
+                <Footer />
+            </div>
+        </Router>
     );
 };
 
