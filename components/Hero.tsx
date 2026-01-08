@@ -28,13 +28,13 @@ const Hero: React.FC = () => {
                             </button> */}
                         </div>
 
-                        <div className="flex items-center justify-center lg:justify-start gap-4 text-xs font-medium text-text-secondary uppercase tracking-widest">
+                        {/* <div className="flex items-center justify-center lg:justify-start gap-4 text-xs font-medium text-text-secondary uppercase tracking-widest">
                             <span>v2.0</span>
                             <span className="w-1.5 h-1.5 rounded-full bg-border-color"></span>
                             <span>10k+ Users</span>
                             <span className="w-1.5 h-1.5 rounded-full bg-border-color"></span>
                             <span>No Account Required</span>
-                        </div>
+                        </div> */}
                     </div>
 
                     <div className="flex-1 w-full max-w-lg lg:max-w-none relative">
