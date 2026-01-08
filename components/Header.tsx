@@ -1,4 +1,5 @@
 
+import { redirectToWebStore } from '@/utils/redirectUrl';
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 
@@ -24,8 +25,8 @@ const Header: React.FC<HeaderProps> = ({ scrolled }) => {
     return (
         <header
             className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-                    ? 'bg-bg-primary/90 backdrop-blur-md border-b border-border-color py-3'
-                    : 'bg-transparent py-5'
+                ? 'bg-bg-primary/90 backdrop-blur-md border-b border-border-color py-3'
+                : 'bg-transparent py-5'
                 }`}
         >
             <div className="max-w-[1200px] mx-auto px-6 lg:px-10 flex items-center justify-between">
@@ -61,7 +62,7 @@ const Header: React.FC<HeaderProps> = ({ scrolled }) => {
                     </a>
                 </nav>
 
-                <button className="hidden sm:flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary hover:bg-primary-dark transition-all transform hover:scale-[1.02] text-white text-sm font-bold leading-normal shadow-md shadow-primary/10">
+                <button onClick={redirectToWebStore} className="hidden sm:flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary hover:bg-primary-dark transition-all transform hover:scale-[1.02] text-white text-sm font-bold leading-normal shadow-md shadow-primary/10">
                     Add to Chrome
                 </button>
 

@@ -1,6 +1,7 @@
 
 import React from 'react';
 import MockupTimer from './MockupTimer';
+import { redirectToWebStore } from '@/utils/redirectUrl';
 
 const Hero: React.FC = () => {
     return (
@@ -19,12 +20,12 @@ const Hero: React.FC = () => {
                         </div>
 
                         <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                            <button className="w-full sm:w-auto min-w-[240px] cursor-pointer items-center justify-center rounded-xl h-14 px-8 bg-primary hover:bg-primary-dark transition-all transform hover:scale-[1.03] text-white text-lg font-bold shadow-xl shadow-primary/20">
+                            <button onClick={redirectToWebStore} className="w-full sm:w-auto min-w-[240px] cursor-pointer items-center justify-center rounded-xl h-14 px-8 bg-primary hover:bg-primary-dark transition-all transform hover:scale-[1.03] text-white text-lg font-bold shadow-xl shadow-primary/20">
                                 Add to Chrome — Free
                             </button>
-                            <button className="w-full sm:w-auto min-w-[180px] cursor-pointer items-center justify-center rounded-xl h-14 px-8 bg-white border border-border-color hover:bg-bg-secondary transition-colors text-text-primary text-lg font-bold">
+                            {/* <button className="w-full sm:w-auto min-w-[180px] cursor-pointer items-center justify-center rounded-xl h-14 px-8 bg-white border border-border-color hover:bg-bg-secondary transition-colors text-text-primary text-lg font-bold">
                                 See how it works
-                            </button>
+                            </button> */}
                         </div>
 
                         <div className="flex items-center justify-center lg:justify-start gap-4 text-xs font-medium text-text-secondary uppercase tracking-widest">
@@ -38,13 +39,13 @@ const Hero: React.FC = () => {
 
                     <div className="flex-1 w-full max-w-lg lg:max-w-none relative">
                         <div className="relative z-10 w-full aspect-square flex items-center justify-center">
-                           <div className="absolute inset-0 bg-gradient-to-tr from-green-100 to-emerald-50 rounded-full blur-3xl opacity-30 animate-pulse"></div>
-                           <MockupTimer />
+                            <div className="absolute inset-0 bg-gradient-to-tr from-green-100 to-emerald-50 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+                            <MockupTimer />
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             {/* Background Decorative Element */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
         </section>

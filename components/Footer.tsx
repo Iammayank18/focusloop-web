@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
                         Privacy
                     </Link>
                     <a href="mailto:abhinavthakur958@gmail.com" className="hover:text-primary transition-colors">Contact</a>
-                    <a href="https://github.com/abhinavthakur958" className="hover:text-primary transition-colors">Github</a>
+                    {/* <a href="https://github.com/abhinavthakur958" className="hover:text-primary transition-colors">Github</a> */}
                 </div>
             </div>
 
